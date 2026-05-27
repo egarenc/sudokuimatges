@@ -41,7 +41,7 @@ function updateImageInputs() {
     inputsContainer.innerHTML = '';
     for (let i = 0; i < gridSize; i++) {
         const div = document.createElement('div');
-        div.innerHTML = `<label style="font-size:0.9rem; font-weight:normal;">Imagen ${i + 1}:</label>
+        div.innerHTML = `<label style="font-size:0.9rem; font-weight:normal;">FOTO ${i + 1}:</label>
                          <input type="file" class="img-file" accept="image/*" required>`;
         inputsContainer.appendChild(div);
     }
@@ -55,7 +55,7 @@ document.getElementById('btn-start-game').addEventListener('click', () => {
     // Validar que se hayan subido todas las imágenes
     for (let input of fileInputs) {
         if (!input.files[0]) {
-            alert('Por favor, sube todas las imágenes requeridas antes de iniciar.');
+            alert('SI US PLAU, AFEGEIX LES IMATGES ABANS D\'INICIAR EL JOC');
             return;
         }
         // Crea una URL temporal local para mostrar la imagen en el <img> nativo
@@ -157,10 +157,10 @@ function checkSudokuResult() {
 
     // Actualizar UI del botón de estado
     if (isValid) {
-        statusButton.textContent = "BIEN HECHO";
+        statusButton.textContent = "BEN FET!";
         statusButton.classList.add('success');
     } else {
-        statusButton.textContent = "SIGUE PROBANDO";
+        statusButton.textContent = "SEGUEIX PROBANT";
         statusButton.classList.remove('success');
     }
 }
