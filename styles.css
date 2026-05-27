@@ -7,7 +7,11 @@
 }
 
 body {
-    background: #f0f2f5;
+    background-image: url('background.jpg');
+    background-size: cover;          /* Hace que la imagen cubra toda la pantalla sin deformarse */
+    background-position: center;     /* Centra la imagen de fondo */
+    background-repeat: no-repeat;    /* Evita que la imagen se duplique en pantallas grandes */
+    background-attachment: fixed;    /* Mantiene el fondo fijo si hay elementos con scroll */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -16,13 +20,24 @@ body {
 }
 
 .container {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-    width: 100%;
-    max-width: 500px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.15);
+    width: 95vw;
+    max-width: 500px; /* Tamaño contenido para las pantallas de bienvenida y selección */
     text-align: center;
+    transition: max-width 0.3s ease; /* Transición suave al cambiar de tamaño */
+}
+
+/* TRUCO MAESTRO CSS: Si la pantalla de juego está activa (no tiene la clase .hidden),
+  expandimos el contenedor dinámicamente adaptándose tanto a pantallas verticales como horizontales.
+*/
+.container:has(#screen-game:not(.hidden)) {
+    /* Usa el 92% del ancho de la pantalla, pero NUNCA más del 70% del alto.
+       Esto asegura espacio de sobra para el título, el botón inferior y los márgenes.
+    */
+    max-width: min(92vw, 70vh); 
 }
 
 /* Control de pantallas */
@@ -78,12 +93,11 @@ p { color: #666; line-height: 1.5; }
 }
 
 button {
-    padding: 12px 24px;
-    border: none;
-    border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s;
+    padding: 16px 28px; /* Botones más grandes, más fáciles de pulsar con el dedo */
+    font-size: 1.1rem;
+    border-radius: 8px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 button:hover { opacity: 0.9; }
@@ -94,13 +108,8 @@ button:hover { opacity: 0.9; }
 /* Botón de Estado del Juego */
 #status-button {
     width: 100%;
-    font-size: 1.2rem;
-    padding: 15px;
-    background: #e74c3c; /* Rojo por defecto */
-    color: white;
-    border-radius: 8px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    font-size: 1.4rem; /* Texto de estado más imponente */
+    padding: 18px;
 }
 
 #status-button.success {
@@ -110,13 +119,12 @@ button:hover { opacity: 0.9; }
 /* --- EL TABLERO DE JUEGO --- */
 #sudoku-grid {
     display: grid;
-    /* La variable --grid-size la cambiaremos por JS (4 o 5) */
     grid-template-columns: repeat(var(--grid-size, 4), 1fr);
-    gap: 4px;
-    background: #bdc3c7;
-    padding: 4px;
-    border-radius: 8px;
-    margin: 20px auto;
+    gap: 6px; /* Un poco más de separación para pantallas grandes */
+    background: #2c3e50;
+    padding: 6px;
+    border-radius: 12px;
+    margin: 15px auto;
     width: 100%;
     aspect-ratio: 1 / 1; /* Mantiene el tablero perfectamente cuadrado */
 }
@@ -131,12 +139,16 @@ button:hover { opacity: 0.9; }
     overflow: hidden;
     position: relative;
     user-select: none;
-    border-radius: 4px;
+    border-radius: 6px;
+    
+    /* Optimización específica para pantallas táctiles */
+    -webkit-tap-highlight-color: transparent; /* Elimina el recuadro azul parpadeante al tocar en Android/iOS */
+    touch-action: manipulation;               /* Elimina el retraso de doble toque para hacer zoom */
 }
 
 .cell.fixed {
-    background: #e1e8ed;
-    cursor: not-allowed; /* Indica que no se puede cambiar */
+    background: #eaeded;
+    cursor: not-allowed;
 }
 
 .cell img {
