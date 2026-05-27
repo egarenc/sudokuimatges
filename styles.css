@@ -1,0 +1,146 @@
+/* Estilos Generales y Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+/* Control de pantallas */
+.screen {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Tipografías y Formularios */
+h1 { color: #2c3e50; }
+h2 { color: #34495e; }
+p { color: #666; line-height: 1.5; }
+
+.config-group {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.config-group label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+#image-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#image-inputs input {
+    width: 100%;
+}
+
+/* Botones */
+.button-group {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover { opacity: 0.9; }
+
+#btn-continue, #btn-start-game { background: #3498db; color: white; }
+#btn-exit, #btn-back-welcome, #btn-back-selection { background: #95a5a6; color: white; }
+
+/* Botón de Estado del Juego */
+#status-button {
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 15px;
+    background: #e74c3c; /* Rojo por defecto */
+    color: white;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#status-button.success {
+    background: #2ecc71; /* Verde cuando está correcto */
+}
+
+/* --- EL TABLERO DE JUEGO --- */
+#sudoku-grid {
+    display: grid;
+    /* La variable --grid-size la cambiaremos por JS (4 o 5) */
+    grid-template-columns: repeat(var(--grid-size, 4), 1fr);
+    gap: 4px;
+    background: #bdc3c7;
+    padding: 4px;
+    border-radius: 8px;
+    margin: 20px auto;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Mantiene el tablero perfectamente cuadrado */
+}
+
+.cell {
+    background: white;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+    border-radius: 4px;
+}
+
+.cell.fixed {
+    background: #e1e8ed;
+    cursor: not-allowed; /* Indica que no se puede cambiar */
+}
+
+.cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta la imagen perfectamente a la casilla */
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FotoSudoku</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <section id="screen-welcome" class="screen">
+            <h1>¡Bienvenido a FotoSudoku!</h1>
+            <p>Resuelve el tablero combinando tus imágenes favoritas sin que se repitan en las filas ni en las columnas.</p>
+            <div class="button-group">
+                <button id="btn-exit" onclick="window.close(); alert('¡Gracias por jugar!')">Salir</button>
+                <button id="btn-continue">Continuar</button>
+            </div>
+        </section>
+
+        <section id="screen-selection" class="screen hidden">
+            <h2>Configura tu Partida</h2>
+            
+            <div class="config-group">
+                <label>Tamaño del Sudoku:</label>
+                <div class="radio-group">
+                    <input type="radio" id="size4" name="grid-size" value="4" checked>
+                    <label for="size4">4 x 4</label>
+                    <input type="radio" id="size5" name="grid-size" value="5">
+                    <label for="size5">5 x 5</label>
+                </div>
+            </div>
+
+            <div class="config-group">
+                <label>Sube tus imágenes:</label>
+                <div id="image-inputs">
+                    </div>
+            </div>
+
+            <div class="button-group">
+                <button id="btn-back-welcome">Volver</button>
+                <button id="btn-start-game">Iniciar Juego</button>
+            </div>
+        </section>
+
+        <section id="screen-game" class="screen hidden">
+            <h2>FotoSudoku</h2>
+            
+            <div id="sudoku-grid"></div>
+
+            <button id="status-button" disabled>SIGUE PROBANDO</button>
+
+            <div class="button-group">
+                <button id="btn-back-selection">Volver al Menú</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
